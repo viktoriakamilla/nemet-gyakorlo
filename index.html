@@ -9,7 +9,7 @@
     --bg:#f6f3ec; --card:#ffffff; --ink:#1f2933; --muted:#6b7280;
     --accent:#2f6f5e; --accent-soft:#e3f0ea; --good:#2e7d32; --good-soft:#e6f4e7;
     --bad:#c62828; --bad-soft:#fdeaea; --line:#e5e1d8;
-    --t1:#2f6f5e; --t2:#b5651d; --t3:#7b3f8c; --t4:#1f5f99;
+    --t1:#2f6f5e; --t2:#b5651d; --t3:#7b3f8c; --t4:#1f5f99; --t5:#a23b5a; --t6:#5b6b1f;
   }
   *{box-sizing:border-box}
   body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
@@ -65,7 +65,7 @@
 <body>
 <header>
   <h1>🇩🇪 Német gyakorló</h1>
-  <p>Tárgyeset, felszólító mód, tagadás és kérdőszavak, 4. osztály</p>
+  <p>Tárgyeset, felszólító mód, tagadás, kérdőszavak, haben/sein, Präteritum, 4. osztály</p>
 </header>
 <main id="app"></main>
 
@@ -299,6 +299,114 @@ const TOPICS = {
       {t:"write", i:"Tegyél fel kérdést a vastag részre!", from:"Der Bus kommt <b>um 8 Uhr</b>.", a:["Wann kommt der Bus?"]},
       {t:"write", i:"Tegyél fel kérdést a vastag részre!", from:"Peter liest <b>ein Buch</b>.", a:["Was liest Peter?"]}
     ]
+  },
+  hs: {
+    title: "Haben oder sein?", emoji: "🏠", color: "var(--t5)",
+    desc: "bin, bist, ist… vagy habe, hast, hat…",
+    rule: [
+      "<b>sein</b> (lenni): ich <b>bin</b>, du <b>bist</b>, er/sie/es <b>ist</b>, wir <b>sind</b>, ihr <b>seid</b>, sie/Sie <b>sind</b>",
+      "<b>haben</b> (birtokolni, van neki): ich <b>habe</b>, du <b>hast</b>, er/sie/es <b>hat</b>, wir <b>haben</b>, ihr <b>habt</b>, sie/Sie <b>haben</b>",
+      "<b>sein</b>: mi valaki/valami, milyen, hol van: Ich <b>bin</b> fleißig. Wo <b>ist</b> das Kino?",
+      "<b>haben</b>: mi van neki: Anna <b>hat</b> ein Meerschweinchen.",
+      "Figyelj! Németül <b>Hunger / Durst / Fieber / Zeit haben</b>: Wir <b>haben</b> Hunger. (Éhesek vagyunk.)"
+    ],
+    items: [
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Wir ___ Hunger.", h:"(haben / sein)", a:["haben"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"___ du Tierarzt?", h:"(haben / sein)", a:["Bist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"___ du viele Tiere?", h:"(haben / sein)", a:["Hast"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Dieser Schüler ___ fleißig.", h:"(haben / sein)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Anna ___ ein Meerschweinchen.", h:"(haben / sein)", a:["hat"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Ich ___ ein Bäcker.", h:"(haben / sein)", a:["bin"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Ich ___ viel zu tun.", h:"(haben / sein)", a:["habe"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Wer ___ ein Haus mit Garten?", h:"(haben / sein)", a:["hat"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Wie ___ dein Auto?", h:"(haben / sein)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"___ dein Auto schnell?", h:"(haben / sein)", a:["Ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"___ ihr heute Turnstunde?", h:"(haben / sein)", a:["Habt"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Nein, wir ___ keine Turnstunde.", h:"(haben / sein)", a:["haben"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Diese Geschichte ___ witzig.", h:"(haben / sein)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"In deiner Hausaufgabe ___ viele Fehler.", h:"(haben / sein)", a:["sind"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"___ du krank?", h:"(haben / sein)", a:["Bist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Ja, ich ___ Fieber.", h:"(haben / sein)", a:["habe"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Das Haus ___ fünf Badezimmer.", h:"(haben / sein)", a:["hat"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Hanna und Hans ___ Kinder.", h:"(haben / sein)", a:["sind"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Sie ___ viele Spielzeuge.", h:"(haben / sein, Hanna und Hans)", a:["haben"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Am Bachufer ___ eine Tanne.", h:"(haben / sein)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Sie ___ groß und grün.", h:"(haben / sein, die Tanne)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"___ deine Eltern ein Wochenendhaus?", h:"(haben / sein)", a:["Haben"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Der Wald ___ dunkel.", h:"(haben / sein)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Im Wald ___ viele Tannen.", h:"(haben / sein)", a:["sind"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Unsere kleinen Katzen ___ noch dumm.", h:"(haben / sein)", a:["sind"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Du ___ faul.", h:"(haben / sein)", a:["bist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"So ___ ich sauer.", h:"(haben / sein)", a:["bin"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Wo ___ das Kino?", h:"(haben / sein)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Warum ___ du keine Mütze?", h:"(haben / sein)", a:["hast"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Ich ___ ein Buch.", h:"(haben / sein)", a:["habe"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Aber wo ___ das Buch?", h:"(haben / sein)", a:["ist"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"___ ihr müde?", h:"(haben / sein)", a:["Seid"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Ihr ___ einen Hund.", h:"(haben / sein)", a:["habt"]},
+      {t:"gap", i:"haben vagy sein? Írd be a helyes alakot!", s:"Wir ___ in der Schule.", h:"(haben / sein)", a:["sind"]}
+    ]
+  },
+  prt: {
+    title: "Präteritum", emoji: "⏳", color: "var(--t6)",
+    desc: "Múlt idő: er schlief, er sagte, er kam",
+    rule: [
+      "<b>Gyenge igék</b>: tő + <b>-te</b>: sagen → ich sag<b>te</b>, du sag<b>test</b>, er sag<b>te</b>, wir sag<b>ten</b>, ihr sag<b>tet</b>, sie sag<b>ten</b>",
+      "<b>Erős igék</b>: új tő, végződés: kommen → ich <b>kam</b>, du kam<b>st</b>, er <b>kam</b>, wir kam<b>en</b>, ihr kam<b>t</b>, sie kam<b>en</b>",
+      "Az ich és az er/sie/es alak mindig ugyanaz!",
+      "Erős igék a táblázatból: schlafen → <b>schlief</b>, fallen → <b>fiel</b>, lassen → <b>ließ</b>, kommen → <b>kam</b>, fangen → <b>fing</b>, binden → <b>band</b>, laufen → <b>lief</b>, springen → <b>sprang</b>",
+      "Rendhagyó: sein → <b>war</b>, haben → <b>hatte</b>, können → <b>konnte</b>"
+    ],
+    items: [
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Der Löwe ___ lange.", h:"(schlafen)", a:["schlief"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Die Kinder ___ in der Turnhalle.", h:"(turnen)", a:["turnten"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Der Apfel ___ vom Baum.", h:"(fallen)", a:["fiel"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ich ___ um 7 Uhr auf.", h:"(aufwachen)", a:["wachte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Mutti ___ den Koffer.", h:"(packen)", a:["packte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Wir ___ nicht schwimmen.", h:"(können)", a:["konnten"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Der Vogel ___ leise.", h:"(piepsen)", a:["piepste"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Der Hund ___ böse.", h:"(knurren)", a:["knurrte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Was ___ du?", h:"(sagen)", a:["sagtest"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Er ___ den Ball fallen.", h:"(lassen)", a:["ließ"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Gestern ___ Oma zu Besuch.", h:"(kommen)", a:["kam"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Die Katze ___ eine Maus.", h:"(fangen)", a:["fing"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ich ___ meine Schuhe.", h:"(binden)", a:["band"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Der Löwe ___ laut.", h:"(brüllen)", a:["brüllte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Wir ___ Musik.", h:"(hören)", a:["hörten"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Die Kinder ___ in den Park.", h:"(laufen)", a:["liefen"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Die Maus ___ das Netz.", h:"(zernagen)", a:["zernagte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Der Frosch ___ ins Wasser.", h:"(springen)", a:["sprang"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Die Katze ___ sich.", h:"(sich recken)", a:["reckte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ich ___ gestern krank.", h:"(sein)", a:["war"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Du ___ sehr müde.", h:"(sein)", a:["warst"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Wo ___ ihr gestern?", h:"(sein)", a:["wart"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Wir ___ im Kino.", h:"(sein)", a:["waren"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ich ___ keine Zeit.", h:"(haben)", a:["hatte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Du ___ Fieber.", h:"(haben)", a:["hattest"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ihr ___ gestern Turnstunde.", h:"(haben)", a:["hattet"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Die Kinder ___ Hunger.", h:"(haben)", a:["hatten"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Du ___ schnell.", h:"(laufen)", a:["liefst"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ihr ___ zu spät.", h:"(kommen)", a:["kamt"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ich ___ das Lied.", h:"(hören)", a:["hörte"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Du ___ gut springen.", h:"(können)", a:["konntest"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ihr ___ „Hallo“.", h:"(sagen)", a:["sagtet"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Wir ___ bis 9 Uhr.", h:"(schlafen)", a:["schliefen"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Du ___ den Ball.", h:"(fangen)", a:["fingst"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Die Kinder ___ hoch.", h:"(springen)", a:["sprangen"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Peter ___ vom Fahrrad.", h:"(fallen)", a:["fiel"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Ihr ___ eure Taschen.", h:"(packen)", a:["packtet"]},
+      {t:"gap", i:"Írd be az igét Präteritumban!", s:"Du ___ um 6 Uhr auf.", h:"(aufwachen)", a:["wachtest"]},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"laufen", o:["lief", "läuft", "laufte", "liefen"], a:"lief"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"kommen", o:["kam", "kommte", "kommt", "kamen"], a:"kam"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"springen", o:["sprang", "springte", "springt", "sprung"], a:"sprang"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"fangen", o:["fing", "fangte", "fängt", "fang"], a:"fing"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"schlafen", o:["schlief", "schlafte", "schläft", "schliefte"], a:"schlief"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"sein", o:["war", "ist", "wart", "seinte"], a:"war"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"hören", o:["hörte", "hört", "horte", "hörtet"], a:"hörte"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"können", o:["konnte", "kann", "könnte", "konnten"], a:"konnte"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"binden", o:["band", "bindete", "bindet", "bunden"], a:"band"},
+      {t:"pick", i:"Melyik az er/sie Präteritum alakja?", p:"lassen", o:["ließ", "lässt", "lasste", "ließen"], a:"ließ"}
+    ]
   }
 };
 
@@ -363,8 +471,8 @@ function render(){
       <div class="sentence">${esc(q.s).replace("___",'<span class="blank" id="bl">?</span>')} <span class="hint">${esc(q.h||"")}</span></div>
       <div class="opts">${shuffle(q.o).map(o=>`<button class="opt" onclick="pick(this)">${esc(o)}</button>`).join("")}</div>`;
   } else if (q.t === "pick"){
-    h += `<div class="instr">Melyik a helyes kérdés erre a válaszra?</div>
-      <div class="sentence">„${esc(q.p)}”</div>
+    h += `<div class="instr">${q.i||"Melyik a helyes kérdés erre a válaszra?"}</div>
+      <div class="sentence">${q.i?esc(q.p):"„"+esc(q.p)+"”"}</div>
       <div class="opts">${shuffle(q.o).map(o=>`<button class="opt" onclick="pick(this)">${esc(o)}</button>`).join("")}</div>`;
   } else if (q.t === "write"){
     h += `<div class="instr">${q.i}</div><div class="sentence">${q.from}</div>
