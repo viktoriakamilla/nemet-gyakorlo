@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Német gyakorló</title>
+<style>
+  :root{
+    --bg:#f6f3ec; --card:#ffffff; --ink:#1f2933; --muted:#6b7280;
+    --accent:#2f6f5e; --accent-soft:#e3f0ea; --good:#2e7d32; --good-soft:#e6f4e7;
+    --bad:#c62828; --bad-soft:#fdeaea; --line:#e5e1d8;
+    --t1:#2f6f5e; --t2:#b5651d; --t3:#7b3f8c; --t4:#1f5f99;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+  header{background:var(--accent);color:#fff;padding:18px 20px}
+  header h1{margin:0;font-size:1.5rem}
+  header p{margin:4px 0 0;opacity:.85;font-size:.95rem}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .topic{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .1s,border-color .1s}
+  .topic:hover{transform:translateY(-2px);border-color:var(--c)}
+  .topic .em{font-size:1.8rem}
+  .topic h3{margin:6px 0 4px;color:var(--c);font-size:1.1rem}
+  .topic p{margin:0;color:var(--muted);font-size:.9rem}
+  .topic .best{margin-top:8px;font-size:.85rem;color:var(--c);font-weight:600}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:14px}
+  .rule{background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:.95rem}
+  .rule summary{cursor:pointer;font-weight:600}
+  .rule ul{margin:8px 0 0;padding-left:20px}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
+  .progress div{height:100%;background:var(--accent);transition:width .3s}
+  .instr{color:var(--muted);font-size:.95rem;margin-bottom:8px}
+  .sentence{font-size:1.3rem;margin:8px 0 14px}
+  .hint{color:var(--muted);font-style:italic;font-size:1.05rem}
+  .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--accent);text-align:center;color:var(--accent);font-weight:600;padding:0 6px}
+  input[type=text]{font:inherit;font-size:1.2rem;padding:10px 12px;border:2px solid var(--line);border-radius:10px;width:100%;outline:none}
+  input[type=text]:focus{border-color:var(--accent)}
+  input.inline{width:auto;min-width:120px;max-width:220px;display:inline-block;padding:4px 8px;font-size:1.2rem}
+  .chars{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .chars button{font:inherit;font-size:1.05rem;padding:4px 12px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .opt{font:inherit;font-size:1.1rem;padding:12px;border:2px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;text-align:center}
+  .opt:hover:not(:disabled){border-color:var(--accent)}
+  .opt.good{background:var(--good-soft);border-color:var(--good)}
+  .opt.bad{background:var(--bad-soft);border-color:var(--bad)}
+  .btn{font:inherit;font-weight:600;padding:10px 20px;border:none;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+  .btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .fb{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:1rem}
+  .fb.good{background:var(--good-soft);color:var(--good)}
+  .fb.bad{background:var(--bad-soft);color:var(--bad)}
+  .fb b{color:var(--ink)}
+  .result{text-align:center}
+  .result .big{font-size:3rem;font-weight:700;color:var(--accent)}
+  .review{text-align:left;margin-top:14px}
+  .review li{margin-bottom:8px}
+  .review .wrong{color:var(--bad)}
+  .review .right{color:var(--good);font-weight:600}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🇩🇪 Német gyakorló</h1>
+  <p>Tárgyeset, felszólító mód, tagadás és kérdőszavak, 4. osztály</p>
+</header>
+<main id="app"></main>
+
+<script>
+/* ================== FELADATBANK ==================
+   Típusok:
+   gap    : mondat ___ hellyel, beírandó szó (answers: elfogadott válaszok)
+   choice : mondat ___ hellyel, választós (options + answer)
+   pick   : teljes válasz kiválasztása (prompt + options + answer)
+   write  : egész mondat beírása (from: kiinduló mondat, answers)
+*/
+const TOPICS = {
+  akk: {
+    title: "Tárgyeset, jelen idő", emoji: "🎯", color: "var(--t1)",
+    desc: "Igeragozás jelen időben és einen / eine / ein / den",
+    rule: [
+      "Tárgyeset (Akkusativ): <b>wen? was?</b> (kit? mit?)",
+      "Csak a hímnem változik: <b>der → den</b>, <b>ein → einen</b>. Pl. Ich habe <b>einen</b> Hund.",
+      "Nőnem és semlegesnem marad: <b>die / eine</b>, <b>das / ein</b>.",
+      "Tőhangváltós igék du és er/sie/es alakban: essen → du <b>isst</b>, er <b>isst</b>; fahren → er <b>fährt</b>; lesen → er <b>liest</b>."
+    ],
+    items: [
+      {t:"gap", s:"Mutti ___ gern einen Kuchen.", h:"(backen)", a:["backt","bäckt"]},
+      {t:"gap", s:"Peter ___ noch ein Stück Torte.", h:"(nehmen)", a:["nimmt"]},
+      {t:"gap", s:"Er ___ die Suppe heiß.", h:"(essen)", a:["isst"]},
+      {t:"gap", s:"___ du mir bitte ein Glas Wasser?", h:"(geben)", a:["Gibst"]},
+      {t:"gap", s:"Ich ___ den Ball zu dir.", h:"(werfen)", a:["werfe"]},
+      {t:"gap", s:"Du ___ den Ball zurück.", h:"(werfen)", a:["wirfst"]},
+      {t:"gap", s:"Peter ___ den Koffer zum Bus.", h:"(tragen)", a:["trägt"]},
+      {t:"gap", s:"Der Lehrer ___ oft die Hefte.", h:"(vergessen)", a:["vergisst"]},
+      {t:"gap", s:"Anna ___ jeden Tag ein Buch.", h:"(lesen)", a:["liest"]},
+      {t:"gap", s:"___ Sie Deutsch?", h:"(sprechen)", a:["Sprechen"]},
+      {t:"gap", s:"Ihr ___ gut Englisch.", h:"(sprechen)", a:["sprecht"]},
+      {t:"gap", s:"Wir ___ am Abend eine Schokotorte.", h:"(bekommen)", a:["bekommen"]},
+      {t:"gap", s:"___ du Mathe zu schwer?", h:"(finden)", a:["Findest"]},
+      {t:"gap", s:"Petra ___ das Auto.", h:"(waschen)", a:["wäscht"]},
+      {t:"gap", s:"Er ___ einen Film.", h:"(sehen)", a:["sieht"]},
+      {t:"gap", s:"Der Hund ___ den Ball.", h:"(fangen)", a:["fängt"]},
+      {t:"gap", s:"Du ___ einen Apfel.", h:"(essen)", a:["isst"]},
+      {t:"gap", s:"Ich ___ einen Brief.", h:"(schreiben)", a:["schreibe"]},
+      {t:"gap", s:"Wir ___ unsere Freunde um 3 Uhr.", h:"(treffen)", a:["treffen"]},
+      {t:"gap", s:"Du ___ einen Bleistift.", h:"(brauchen)", a:["brauchst"]},
+      {t:"gap", s:"Lena ___ die Tasche.", h:"(halten)", a:["hält"]},
+      {t:"choice", s:"Ich habe ___ Hamster.", h:"(der Hamster)", o:["einen","eine","ein"], a:"einen"},
+      {t:"choice", s:"Ich sehe ___ Schnecke.", h:"(die Schnecke)", o:["einen","eine","ein"], a:"eine"},
+      {t:"choice", s:"Das Haus hat ___ Garten.", h:"(der Garten)", o:["einen","eine","ein"], a:"einen"},
+      {t:"choice", s:"Heute bäckt Mami ___ Torte.", h:"(die Torte)", o:["einen","eine","ein"], a:"eine"},
+      {t:"choice", s:"Anna hat ___ Meerschweinchen.", h:"(das Meerschweinchen)", o:["einen","eine","ein"], a:"ein"},
+      {t:"choice", s:"Herr Müller hat ___ Auto.", h:"(das Auto)", o:["einen","eine","ein"], a:"ein"},
+      {t:"choice", s:"Der Jäger sieht ___ Hasen.", h:"(der Hase)", o:["einen","eine","ein"], a:"einen"},
+      {t:"choice", s:"Wir bauen ___ Schneemann.", h:"(der Schneemann)", o:["einen","eine","ein"], a:"einen"},
+      {t:"choice", s:"Ich brauche ___ Brille.", h:"(die Brille)", o:["einen","eine","ein"], a:"eine"},
+      {t:"choice", s:"Das Kind hat ___ Lineal.", h:"(das Lineal)", o:["einen","eine","ein"], a:"ein"},
+      {t:"choice", s:"Oma kauft ___ Salat.", h:"(der Salat)", o:["einen","eine","ein"], a:"einen"},
+      {t:"choice", s:"Ich lese ___ Buch.", h:"(das Buch)", o:["einen","eine","ein"], a:"ein"},
+      {t:"choice", s:"Er findet ___ Ameise.", h:"(die Ameise)", o:["einen","eine","ein"], a:"eine"},
+      {t:"choice", s:"Ich sehe ___ Hund.", h:"(der Hund)", o:["den","die","das"], a:"den"},
+      {t:"choice", s:"Peter trägt ___ Koffer.", h:"(der Koffer)", o:["den","die","das"], a:"den"},
+      {t:"choice", s:"Er öffnet ___ Fenster.", h:"(das Fenster)", o:["den","die","das"], a:"das"},
+      {t:"choice", s:"Sie nimmt ___ Tasche.", h:"(die Tasche)", o:["den","die","das"], a:"die"},
+      {t:"choice", s:"Wir sehen ___ Film.", h:"(der Film)", o:["den","die","das"], a:"den"},
+      {t:"choice", s:"Ich esse ___ Suppe.", h:"(die Suppe)", o:["den","die","das"], a:"die"},
+      {t:"choice", s:"Vati besucht ___ Onkel.", h:"(der Onkel)", o:["den","die","das"], a:"den"},
+      {t:"choice", s:"Wir lernen ___ Gedicht.", h:"(das Gedicht)", o:["den","die","das"], a:"das"}
+    ]
+  },
+  imp: {
+    title: "Felszólító mód", emoji: "📢", color: "var(--t2)",
+    desc: "Mach! Macht! Machen Sie! Machen wir!",
+    rule: [
+      "<b>du</b> (te): az ige töve, -st nélkül: du machst → <b>Mach!</b>, du kommst → <b>Komm!</b>",
+      "Tőhangváltás e → i/ie marad: du liest → <b>Lies!</b>, du isst → <b>Iss!</b>, du nimmst → <b>Nimm!</b> (de a → ä nem: du fährst → <b>Fahr!</b>)",
+      "<b>ihr</b> (ti): ugyanaz, mint a kijelentő mód: ihr macht → <b>Macht!</b>",
+      "<b>Sie</b> (Ön/Önök): <b>Machen Sie!</b> &nbsp; <b>wir</b> (-junk, -jünk): <b>Machen wir!</b>",
+      "sein: <b>Sei!</b> &nbsp; <b>Seid!</b> &nbsp; <b>Seien Sie!</b>"
+    ],
+    items: [
+      {t:"gap", s:"___ schon deine Hausaufgaben!", h:"(csináld)", a:["Mach","Mache"]},
+      {t:"gap", s:"___ das Gedicht für Dienstag!", h:"(tanuljátok)", a:["Lernt"]},
+      {t:"gap", s:"___ jetzt nach Hause!", h:"(menjünk)", a:["Gehen wir"]},
+      {t:"gap", s:"___ bitte morgen wieder!", h:"(jöjjön Ön)", a:["Kommen Sie"]},
+      {t:"gap", s:"___ nicht mit dem Hund!", h:"(játssz)", a:["Spiel","Spiele"]},
+      {t:"gap", s:"___ diesen Text noch einmal!", h:"(olvassátok)", a:["Lest"]},
+      {t:"gap", s:"___ an der Tür!", h:"(kopogjunk)", a:["Klopfen wir"]},
+      {t:"gap", s:"___ mir bitte die Tasche!", h:"(adja Ön)", a:["Geben Sie"]},
+      {t:"gap", s:"___ morgen Tante Anette!", h:"(látogasd meg)", a:["Besuch","Besuche"]},
+      {t:"gap", s:"___ noch 10 Stück Brötchen!", h:"(vásároljátok)", a:["Kauft"]},
+      {t:"gap", s:"___ bitte 200 Gramm Schinken!", h:"(hozz)", a:["Hol","Hole"]},
+      {t:"gap", s:"___ 2 Portionen Suppe!", h:"(vegyünk)", a:["Nehmen wir"]},
+      {t:"gap", s:"___ bitte das Fenster!", h:"(nyisd ki)", a:["Öffne"]},
+      {t:"gap", s:"___ bis morgen zu Hause!", h:"(maradj)", a:["Bleib","Bleibe"]},
+      {t:"gap", s:"___ am Nachmittag zu Otto!", h:"(gyere)", a:["Komm","Komme"]},
+      {t:"gap", s:"___ einen Brief!", h:"(írjatok)", a:["Schreibt"]},
+      {t:"gap", s:"___ bitte ein bisschen!", h:"(várjon Ön)", a:["Warten Sie"]},
+      {t:"gap", s:"___ noch Limonade!", h:"(igyatok)", a:["Trinkt"]},
+      {t:"gap", s:"___ ein Stück Torte!", h:"(vegyen Ön)", a:["Nehmen Sie"]},
+      {t:"gap", s:"___ nicht böse!", h:"(ne legyél)", a:["Sei"]},
+      {t:"gap", s:"___ brav!", h:"(legyetek)", a:["Seid"]},
+      {t:"gap", s:"___ bitte leise!", h:"(legyen Ön)", a:["Seien Sie"]},
+      {t:"gap", s:"___ das Buch!", h:"(olvasd)", a:["Lies"]},
+      {t:"gap", s:"___ deine Suppe!", h:"(edd meg)", a:["Iss"]},
+      {t:"gap", s:"___ mir bitte das Heft!", h:"(add)", a:["Gib"]},
+      {t:"gap", s:"___ mir bitte!", h:"(segíts)", a:["Hilf"]},
+      {t:"gap", s:"___ bitte langsam!", h:"(beszélj)", a:["Sprich"]},
+      {t:"gap", s:"___ den Apfel!", h:"(vedd el)", a:["Nimm"]},
+      {t:"choice", s:"___ das Buch!", h:"(olvasd)", o:["Les","Lies","Liest","Lesen"], a:"Lies"},
+      {t:"choice", s:"___ nicht so schnell!", h:"(ne vezess)", o:["Fährst","Fähr","Fahr","Fahrt"], a:"Fahr"},
+      {t:"choice", s:"___ Sie bitte Platz!", h:"(foglaljon Ön)", o:["Nimm","Nehmt","Nehmen","Nimmst"], a:"Nehmen"},
+      {t:"choice", s:"Kinder, ___ leise!", h:"(legyetek)", o:["Sei","Seid","Sind","Seien"], a:"Seid"},
+      {t:"choice", s:"___ mir das Foto!", h:"(mutasd meg)", o:["Zeig","Zeigst","Zeigen","Zeigt"], a:"Zeig"},
+      {t:"choice", s:"Anna, ___ das Fenster zu!", h:"(csukd be)", o:["machst","macht","mach","machen"], a:"mach"}
+    ]
+  },
+  neg: {
+    title: "Tagadás", emoji: "🚫", color: "var(--t3)",
+    desc: "nicht, kein, keine, keinen",
+    rule: [
+      "<b>kein</b>: határozatlan névelős (ein/eine) vagy névelő nélküli főnév előtt: Ich habe <b>einen</b> Hund → Ich habe <b>keinen</b> Hund.",
+      "kein ragozása: der → <b>keinen</b> (tárgyeset), die → <b>keine</b>, das → <b>kein</b>, többes szám → <b>keine</b>.",
+      "<b>nicht</b>: igét, melléknevet, határozott névelős vagy birtokos névmásos főnevet tagad: Das ist <b>nicht</b> meine Schere.",
+      "Ha az egész mondatot tagadod, a nicht a mondat végére kerül: Ich sehe die Vögel <b>nicht</b>.",
+      "Módbeli igével a nicht a főnévi igenév elé kerül: Ich darf <b>nicht</b> spielen."
+    ],
+    items: [
+      {t:"choice", s:"Ich will ___ Brief schreiben.", o:["nicht","kein","keine","keinen"], a:"keinen"},
+      {t:"choice", s:"Heute ist die Mathe ___ langweilig.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Fährst du morgen ___ weg?", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Ich finde den Film ___ lustig.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Wer hat ___ Zeit?", o:["nicht","kein","keine","keinen"], a:"keine"},
+      {t:"choice", s:"Ich spiele Korbball ___ gern.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Oma hat ___ Salat gekauft.", o:["nicht","kein","keine","keinen"], a:"keinen"},
+      {t:"choice", s:"Das ist ___ meine Mütze.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Ist das ___ dein Mantel?", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Auf dem Regal steht ___ Blume.", o:["nicht","kein","keine","keinen"], a:"keine"},
+      {t:"choice", s:"Herr Müller hat ___ Auto.", o:["nicht","kein","keine","keinen"], a:"kein"},
+      {t:"choice", s:"Diese Tasche ist ___ leicht.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Hier sind ___ Tiere.", o:["nicht","kein","keine","keinen"], a:"keine"},
+      {t:"choice", s:"Meine Großeltern leben ___ mehr.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Ich habe im Zimmer ___ Bett.", o:["nicht","kein","keine","keinen"], a:"kein"},
+      {t:"choice", s:"Ich habe im Zimmer ___ Tisch.", o:["nicht","kein","keine","keinen"], a:"keinen"},
+      {t:"choice", s:"Ich habe im Zimmer ___ Lampe.", o:["nicht","kein","keine","keinen"], a:"keine"},
+      {t:"choice", s:"Ich habe im Zimmer ___ Schrank.", o:["nicht","kein","keine","keinen"], a:"keinen"},
+      {t:"choice", s:"Ich möchte ___ essen.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Anna hat ___ Bleistift.", o:["nicht","kein","keine","keinen"], a:"keinen"},
+      {t:"choice", s:"Meine Wohnung ist ___ groß.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Ich finde die Brille ___.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Der Mann kann ___ gut schwimmen.", o:["nicht","kein","keine","keinen"], a:"nicht"},
+      {t:"choice", s:"Der Marienkäfer hat ___ Schwanz.", o:["nicht","kein","keine","keinen"], a:"keinen"},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Ich habe einen Hamster.", a:["Ich habe keinen Hamster."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Anna schreibt richtig.", a:["Anna schreibt nicht richtig."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Wir sind fleißig.", a:["Wir sind nicht fleißig."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Das ist meine Schere.", a:["Das ist nicht meine Schere."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Elsa kann gut schwimmen.", a:["Elsa kann nicht gut schwimmen."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Ich sehe die Vögel.", a:["Ich sehe die Vögel nicht."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Ich sehe eine Schnecke.", a:["Ich sehe keine Schnecke."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Meine Tasche ist schwer.", a:["Meine Tasche ist nicht schwer."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Vati besucht Onkel Otto.", a:["Vati besucht Onkel Otto nicht."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Heute bäckt Mami eine Torte.", a:["Heute bäckt Mami keine Torte."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Das Haus hat einen Garten.", a:["Das Haus hat keinen Garten."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Peter hat einen Mantel.", a:["Peter hat keinen Mantel."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Ich darf spielen.", a:["Ich darf nicht spielen."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Im Bad steht eine Badewanne.", a:["Im Bad steht keine Badewanne."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Die Melone ist süß.", a:["Die Melone ist nicht süß."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Wir wollen Limonade trinken.", a:["Wir wollen keine Limonade trinken."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Wer hat ein Lineal?", a:["Wer hat kein Lineal?"]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Die Hausaufgabe ist leicht.", a:["Die Hausaufgabe ist nicht leicht."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Ich suche deinen Hut.", a:["Ich suche deinen Hut nicht."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Mein Bruder spricht gut Deutsch.", a:["Mein Bruder spricht nicht gut Deutsch."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Wir können hier anhalten.", a:["Wir können hier nicht anhalten."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Das ist mein Stuhl.", a:["Das ist nicht mein Stuhl."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Im Korb sind Tomaten.", a:["Im Korb sind keine Tomaten."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Heute schneit es.", a:["Heute schneit es nicht."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Die Kinder haben Zeit.", a:["Die Kinder haben keine Zeit."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Wir haben einen Wagen.", a:["Wir haben keinen Wagen."]},
+      {t:"write", i:"Tagadd le a mondatot!", from:"Ich esse gern Käse.", a:["Ich esse nicht gern Käse.","Ich esse keinen Käse gern.","Ich esse Käse nicht gern."]},
+      {t:"write", i:"Fordítsd le németre!", from:"Nincs hegyezőm.", a:["Ich habe keinen Spitzer."]},
+      {t:"write", i:"Fordítsd le németre!", from:"Nincs kertünk.", a:["Wir haben keinen Garten."]},
+      {t:"write", i:"Fordítsd le németre!", from:"Ez nem az én tanárom.", a:["Das ist nicht mein Lehrer.","Er ist nicht mein Lehrer."]},
+      {t:"write", i:"Fordítsd le németre!", from:"Nincs szükségem szemüvegre.", a:["Ich brauche keine Brille."]}
+    ]
+  },
+  fra: {
+    title: "Kérdések kérdőszavakkal", emoji: "❓", color: "var(--t4)",
+    desc: "Wer? Was? Wo? Woher? Wie? Wann? Warum?",
+    rule: [
+      "<b>Wer?</b> ki? &nbsp; <b>Was?</b> mi? &nbsp; <b>Wo?</b> hol? &nbsp; <b>Woher?</b> honnan? &nbsp; <b>Wohin?</b> hová?",
+      "<b>Wie?</b> hogyan? milyen? &nbsp; <b>Wie alt?</b> hány éves? &nbsp; <b>Wie viele?</b> hány? &nbsp; <b>Wann?</b> mikor? &nbsp; <b>Warum?</b> miért?",
+      "Szórend: <b>kérdőszó + ige + alany</b> + többi: <b>Wo wohnst du?</b>",
+      "Az ige ragozása az alanyhoz igazodik: du kommst, Sie kommen, ihr kommt."
+    ],
+    items: [
+      {t:"choice", s:"___ heißt du?", o:["Wie","Wo","Wer","Was"], a:"Wie"},
+      {t:"choice", s:"___ kommst du? Aus Ungarn.", o:["Wo","Woher","Wie","Wer"], a:"Woher"},
+      {t:"choice", s:"___ wohnen Sie? In Szerencs.", o:["Woher","Was","Wo","Wie"], a:"Wo"},
+      {t:"choice", s:"___ ist das? Das ist Peter.", o:["Was","Wer","Wo","Wie"], a:"Wer"},
+      {t:"choice", s:"___ machst du? Ich lese.", o:["Was","Wer","Wann","Wo"], a:"Was"},
+      {t:"choice", s:"___ alt bist du? Ich bin zehn.", o:["Was","Wie","Wann","Wer"], a:"Wie"},
+      {t:"choice", s:"___ ist das Kino? Dort, neben der Schule.", o:["Wann","Wo","Woher","Wie"], a:"Wo"},
+      {t:"choice", s:"___ hast du keine Mütze? Ich habe sie vergessen.", o:["Warum","Wann","Wer","Wo"], a:"Warum"},
+      {t:"choice", s:"___ kommt der Bus? Um 8 Uhr.", o:["Wo","Wann","Warum","Wie"], a:"Wann"},
+      {t:"choice", s:"___ viele Tiere hast du?", o:["Was","Wer","Wie","Wo"], a:"Wie"},
+      {t:"choice", s:"Entschuldigung! Und ___ sind Sie? Peter Hopfer.", o:["wo","was","wie","wer"], a:"wer"},
+      {t:"choice", s:"___ ist dein Auto? Rot.", o:["Wie","Wer","Wo","Wann"], a:"Wie"},
+      {t:"choice", s:"___ liest du gern? Märchen.", o:["Wer","Was","Wo","Wie"], a:"Was"},
+      {t:"choice", s:"___ fährst du nach Budapest? Morgen.", o:["Wann","Woher","Wer","Was"], a:"Wann"},
+      {t:"choice", s:"___ gehst du? In die Schule.", o:["Woher","Wo","Wohin","Wer"], a:"Wohin"},
+      {t:"choice", s:"Udo! ___ du aus Deutschland oder Österreich?", o:["kommt","kommen","kommst","komme"], a:"kommst"},
+      {t:"choice", s:"Und wie alt ___ du?", o:["seist","bist","hast","ist"], a:"bist"},
+      {t:"choice", s:"Wie ___ Sie?", h:"(Hogy hívják?)", o:["heißt","heiße","heißen","sind"], a:"heißen"},
+      {t:"choice", s:"Und wie alt ___ Sie?", o:["sind","ist","bist","seid"], a:"sind"},
+      {t:"choice", s:"___ du krank? Ja, ich habe Fieber.", o:["Hast","Bist","Ist","Seid"], a:"Bist"},
+      {t:"choice", s:"___ ihr heute Turnstunde?", o:["Habt","Seid","Hat","Haben"], a:"Habt"},
+      {t:"choice", s:"___ du Tierarzt?", o:["Hast","Bist","Ist","Habt"], a:"Bist"},
+      {t:"choice", s:"___ deine Eltern ein Wochenendhaus?", o:["Hat","Sind","Haben","Ist"], a:"Haben"},
+      {t:"pick", p:"Ich komme aus Ungarn.", o:["Woher kommst du?","Wo kommst du?","Woher du kommst?","Wer kommst du?"], a:"Woher kommst du?"},
+      {t:"pick", p:"Ich wohne in Budapest.", o:["Wo wohnst du?","Woher wohnst du?","Wo du wohnst?","Wie wohnst du?"], a:"Wo wohnst du?"},
+      {t:"pick", p:"Ich heiße Lili.", o:["Was heißt du?","Wie heißt du?","Wer heißt du?","Wie du heißt?"], a:"Wie heißt du?"},
+      {t:"pick", p:"Ich bin neun Jahre alt.", o:["Wie viel bist du?","Wann bist du alt?","Wie alt bist du?","Wie alt du bist?"], a:"Wie alt bist du?"},
+      {t:"pick", p:"Das ist mein Bruder.", o:["Was ist das?","Wer ist das?","Wo ist das?","Wer das ist?"], a:"Wer ist das?"},
+      {t:"pick", p:"Ich trinke Limonade.", o:["Was trinkst du?","Wer trinkst du?","Was trinkt du?","Wie trinkst du?"], a:"Was trinkst du?"},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre! (du)", from:"Ich wohne <b>in Budapest</b>.", a:["Wo wohnst du?"]},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre! (du)", from:"Ich komme <b>aus Österreich</b>.", a:["Woher kommst du?"]},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre! (du)", from:"Ich heiße <b>Max</b>.", a:["Wie heißt du?"]},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre! (du)", from:"Ich bin <b>zehn</b> Jahre alt.", a:["Wie alt bist du?"]},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre! (du)", from:"Ich spiele <b>Fußball</b>.", a:["Was spielst du?"]},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre!", from:"<b>Anna</b> hat einen Hund.", a:["Wer hat einen Hund?"]},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre!", from:"Der Bus kommt <b>um 8 Uhr</b>.", a:["Wann kommt der Bus?"]},
+      {t:"write", i:"Tegyél fel kérdést a vastag részre!", from:"Peter liest <b>ein Buch</b>.", a:["Was liest Peter?"]}
+    ]
+  }
+};
+
+const ROUND = 10;
+const CHARS = ["ä","ö","ü","ß","Ä","Ö","Ü"];
+
+/* ================== SEGÉDFÜGGVÉNYEK ================== */
+const $app = document.getElementById("app");
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const norm = s => s.toLowerCase().replace(/ß/g,"ss").replace(/[.,!?;:"„“]/g,"").replace(/\s+/g," ").trim();
+const strip = s => s.replace(/<[^>]+>/g,"");
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function store(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k,JSON.stringify(v)); }catch(e){ return null; } }
+
+let state = null;
+
+/* ================== FŐMENÜ ================== */
+function home(){
+  state = null;
+  const best = store("nemet-best") || {};
+  let h = `<p>Válassz témát! Minden körben ${ROUND} feladatot kapsz véletlen sorrendben.</p><div class="grid">`;
+  for (const [k,t] of Object.entries(TOPICS)){
+    h += `<button class="topic" style="--c:${t.color}" onclick="start('${k}')">
+      <div class="em">${t.emoji}</div><h3>${t.title}</h3><p>${t.desc}</p>
+      ${best[k]!=null ? `<div class="best">Legjobb: ${best[k]} / ${ROUND}</div>` : ""}</button>`;
+  }
+  h += `<button class="topic" style="--c:var(--accent)" onclick="start('mix')">
+    <div class="em">🎲</div><h3>Vegyes</h3><p>Minden témából keverve</p>
+    ${best.mix!=null ? `<div class="best">Legjobb: ${best.mix} / ${ROUND}</div>` : ""}</button></div>
+    <footer>Írd be a választ, majd nyomd meg az Enter-t vagy az „Ellenőrzés” gombot.</footer>`;
+  $app.innerHTML = h;
+}
+
+/* ================== KÖR INDÍTÁSA ================== */
+function start(key, retry){
+  let pool;
+  if (retry) pool = retry;
+  else if (key === "mix") pool = shuffle(Object.keys(TOPICS).flatMap(k => shuffle(TOPICS[k].items).slice(0,3).map(q=>({...q,_k:k})))).slice(0,ROUND);
+  else pool = shuffle(TOPICS[key].items).slice(0,ROUND).map(q=>({...q,_k:key}));
+  state = {key, qs:pool, i:0, score:0, wrong:[], answered:false, retry:!!retry};
+  render();
+}
+
+/* ================== FELADAT MEGJELENÍTÉSE ================== */
+function render(){
+  const q = state.qs[state.i], T = TOPICS[q._k];
+  const head = state.key==="mix" ? "🎲 Vegyes" : `${T.emoji} ${T.title}`;
+  let h = `<div class="top"><button class="btn ghost" onclick="home()">← Témák</button>
+    <div><b>${state.i+1}</b> / ${state.qs.length} &nbsp; ⭐ ${state.score}</div></div>
+    <div class="progress"><div style="width:${state.i/state.qs.length*100}%"></div></div>`;
+  if (state.key!=="mix" && state.i===0 && !state.retry)
+    h += `<div class="card rule"><details open><summary>📘 Szabály: ${T.title}</summary><ul>${T.rule.map(r=>`<li>${r}</li>`).join("")}</ul></details></div>`;
+  h += `<div class="card"><div class="instr">${head}</div>`;
+
+  if (q.t === "gap"){
+    const [a,b] = q.s.split("___");
+    h += `<div class="instr">Írd be a hiányzó szót!</div>
+      <div class="sentence">${esc(a)}<input type="text" class="inline" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(b)} <span class="hint">${esc(q.h||"")}</span></div>`;
+    h += charBar() + `<div class="actions"><button class="btn" id="chk" onclick="check()">Ellenőrzés</button></div>`;
+  } else if (q.t === "choice"){
+    h += `<div class="instr">Válaszd ki a helyes szót!</div>
+      <div class="sentence">${esc(q.s).replace("___",'<span class="blank" id="bl">?</span>')} <span class="hint">${esc(q.h||"")}</span></div>
+      <div class="opts">${shuffle(q.o).map(o=>`<button class="opt" onclick="pick(this)">${esc(o)}</button>`).join("")}</div>`;
+  } else if (q.t === "pick"){
+    h += `<div class="instr">Melyik a helyes kérdés erre a válaszra?</div>
+      <div class="sentence">„${esc(q.p)}”</div>
+      <div class="opts">${shuffle(q.o).map(o=>`<button class="opt" onclick="pick(this)">${esc(o)}</button>`).join("")}</div>`;
+  } else if (q.t === "write"){
+    h += `<div class="instr">${q.i}</div><div class="sentence">${q.from}</div>
+      <input type="text" id="ans" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="Írd ide a mondatot...">`;
+    h += charBar() + `<div class="actions"><button class="btn" id="chk" onclick="check()">Ellenőrzés</button></div>`;
+  }
+  h += `<div id="fb"></div></div>`;
+  $app.innerHTML = h;
+  state.answered = false;
+  const inp = document.getElementById("ans");
+  if (inp){
+    inp.focus();
+    inp.addEventListener("keydown", e => { if (e.key==="Enter"){ e.preventDefault(); state.answered ? next() : check(); }});
+    inp.addEventListener("input", () => { inp.style.width = Math.max(120, inp.value.length*14+30)+"px"; });
+  }
+}
+
+function charBar(){
+  return `<div class="chars">${CHARS.map(c=>`<button type="button" onmousedown="event.preventDefault()" onclick="ins('${c}')">${c}</button>`).join("")}</div>`;
+}
+function ins(c){
+  const inp = document.getElementById("ans"); if (!inp || state.answered) return;
+  const s = inp.selectionStart ?? inp.value.length, e = inp.selectionEnd ?? inp.value.length;
+  inp.value = inp.value.slice(0,s)+c+inp.value.slice(e);
+  inp.setSelectionRange(s+1,s+1); inp.focus(); inp.dispatchEvent(new Event("input"));
+}
+
+/* ================== ELLENŐRZÉS ================== */
+function check(){
+  if (state.answered) return;
+  const q = state.qs[state.i], inp = document.getElementById("ans");
+  const val = inp.value.trim();
+  if (!val){ inp.focus(); return; }
+  const ok = q.a.some(x => norm(x) === norm(val));
+  inp.disabled = true;
+  inp.style.borderColor = ok ? "var(--good)" : "var(--bad)";
+  const shown = q.t==="gap" ? q.a[0] : q.a[0];
+  finish(ok, val, shown, q.a.length>1 ? q.a : null);
+}
+
+function pick(btn){
+  if (state.answered) return;
+  const q = state.qs[state.i], val = btn.textContent, ok = val === q.a;
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (b.textContent===q.a) b.classList.add("good"); });
+  if (!ok) btn.classList.add("bad");
+  const bl = document.getElementById("bl"); if (bl){ bl.textContent = q.a; bl.style.color = ok ? "var(--good)" : "var(--bad)"; }
+  finish(ok, val, q.a, null);
+}
+
+function finish(ok, given, correct, alts){
+  state.answered = true;
+  const q = state.qs[state.i];
+  if (ok) state.score++; else state.wrong.push({q, given});
+  const praise = ["Szuper! 🎉","Ügyes vagy! ⭐","Pontosan! 👍","Telitalálat! 🎯","Remek! 🌟"];
+  let fb = ok
+    ? `<div class="fb good">${praise[Math.floor(Math.random()*praise.length)]}${alts ? `<br><small>Ez is jó: ${alts.map(esc).join(" / ")}</small>`:""}</div>`
+    : `<div class="fb bad">Nem egészen. A helyes válasz: <b>${esc(correct)}</b>${alts ? `<br><small>Elfogadott még: ${alts.slice(1).map(esc).join(" / ")}</small>`:""}</div>`;
+  fb += `<div class="actions"><button class="btn" id="nx" onclick="next()">${state.i+1<state.qs.length?"Következő →":"Eredmény"}</button></div>`;
+  document.getElementById("fb").innerHTML = fb;
+  const c = document.getElementById("chk"); if (c) c.remove();
+  setTimeout(()=>{ const n=document.getElementById("nx"); if(n && !document.getElementById("ans")) n.focus(); },50);
+}
+
+function next(){
+  state.i++;
+  if (state.i < state.qs.length) render(); else result();
+}
+
+/* ================== EREDMÉNY ================== */
+function result(){
+  const n = state.qs.length, s = state.score;
+  if (!state.retry && n===ROUND){
+    const best = store("nemet-best") || {};
+    if (best[state.key]==null || s > best[state.key]){ best[state.key] = s; store("nemet-best", best); }
+  }
+  const pct = s/n;
+  const msg = pct===1 ? "Hibátlan! Gratulálok! 🏆" : pct>=.8 ? "Nagyon jó! 🌟" : pct>=.5 ? "Jó úton jársz! 💪" : "Gyakoroljunk még egy kicsit! 📚";
+  let h = `<div class="card result"><div>${msg}</div><div class="big">${s} / ${n}</div>`;
+  if (state.wrong.length){
+    h += `<div class="review"><b>Ezeket érdemes átnézni:</b><ul>${state.wrong.map(({q,given})=>{
+      const task = q.t==="write" ? strip(q.from) : q.t==="pick" ? q.p : q.s.replace("___","___");
+      const corr = Array.isArray(q.a) ? q.a[0] : q.a;
+      return `<li>${esc(task)} ${q.h?`<span class="hint">${esc(q.h)}</span>`:""}<br>
+        <span class="wrong">Te: ${esc(given)}</span> → <span class="right">${esc(corr)}</span></li>`;
+    }).join("")}</ul></div>`;
+  }
+  h += `<div class="actions" style="justify-content:center">
+    ${state.wrong.length ? `<button class="btn" onclick="retryWrong()">Hibásak újra</button>` : ""}
+    <button class="btn" onclick="start('${state.key}')">Új kör</button>
+    <button class="btn ghost" onclick="home()">Témák</button></div></div>`;
+  $app.innerHTML = h;
+}
+function retryWrong(){ start(state.key, shuffle(state.wrong.map(w=>w.q))); }
+
+home();
+</script>
+</body>
+</html>
