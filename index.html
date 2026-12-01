@@ -64,7 +64,7 @@
 </head>
 <body>
 <header>
-  <h1>🇩🇪 Német gyakorló</h1>
+  <h1>Német gyakorló</h1>
   <p>Tárgyeset, felszólító mód, tagadás, kérdőszavak, haben/sein, Präteritum, 4. osztály</p>
 </header>
 <main id="app"></main>
@@ -454,7 +454,7 @@ function start(key, retry){
 function render(){
   const q = state.qs[state.i], T = TOPICS[q._k];
   const head = state.key==="mix" ? "🎲 Vegyes" : `${T.emoji} ${T.title}`;
-  let h = `<div class="top"><button class="btn ghost" onclick="home()">← Témák</button>
+  let h = `<div class="top"><button class="btn ghost" onclick="home()">← Vissza a témákhoz</button>
     <div><b>${state.i+1}</b> / ${state.qs.length} &nbsp; ⭐ ${state.score}</div></div>
     <div class="progress"><div style="width:${state.i/state.qs.length*100}%"></div></div>`;
   if (state.key!=="mix" && state.i===0 && !state.retry)
@@ -562,7 +562,7 @@ function result(){
   h += `<div class="actions" style="justify-content:center">
     ${state.wrong.length ? `<button class="btn" onclick="retryWrong()">Hibásak újra</button>` : ""}
     <button class="btn" onclick="start('${state.key}')">Új kör</button>
-    <button class="btn ghost" onclick="home()">Témák</button></div></div>`;
+    <button class="btn ghost" onclick="home()">Vissza a témákhoz</button></div></div>`;
   $app.innerHTML = h;
 }
 function retryWrong(){ start(state.key, shuffle(state.wrong.map(w=>w.q))); }
